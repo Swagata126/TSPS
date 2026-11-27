@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos &amp; Videos — Thuba Station Para Samity</title>
+  <meta name="description" content="Photos and videos from Thuba Station Para Samity events, festivals and activities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="google-adsense-account" content="ca-pub-9088344514811572">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9088344514811572"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">
+        <img class="logo" src="logo.png" alt="Thuba Station Para Samity logo">
+        <strong>Thuba Station Para Samity</strong>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About Club</a></li>
+        <li><a href="index.html#activities">Activities</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html" class="current">Photos &amp; Videos</a></li>
+        <li><a href="join.html">Join Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Photos &amp; Videos</h1>
+        <p>Moments from our festivals, sports days and community life.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="photos" aria-selected="true">📷 Photos</button>
+          <button class="tab" role="tab" data-tab="videos" aria-selected="false">🎬 Videos</button>
+        </div>
+
+        <!-- PHOTOS: put your images in the "photos" folder and edit the src/alt below -->
+        <div id="photos" class="panel active">
+          <div class="gallery">
+            <button class="photo" data-caption="Durga Puja"><img src="photos/photo1.jpg" alt="Durga Puja" loading="lazy"><span>Durga Puja</span></button>
+            <button class="photo" data-caption="Saraswati Puja"><img src="photos/photo2.jpg" alt="Saraswati Puja" loading="lazy"><span>Saraswati Puja</span></button>
+            <button class="photo" data-caption="Annual Sports Day"><img src="photos/photo3.jpg" alt="Annual Sports Day" loading="lazy"><span>Annual Sports Day</span></button>
+            <button class="photo" data-caption="Cultural Programme"><img src="photos/photo4.jpg" alt="Cultural Programme" loading="lazy"><span>Cultural Programme</span></button>
+            <button class="photo" data-caption="Blood Donation Camp"><img src="photos/photo5.jpg" alt="Blood Donation Camp" loading="lazy"><span>Blood Donation Camp</span></button>
+            <button class="photo" data-caption="Community Gathering"><img src="photos/photo6.jpg" alt="Community Gathering" loading="lazy"><span>Community Gathering</span></button>
+          </div>
+        </div>
+
+        <!-- VIDEOS: use a YouTube video ID (the part after v= in the link) or a file in the "videos" folder -->
+        <div id="videos" class="panel">
+          <div class="gallery videos">
+            <article class="video" data-youtube="YOUR_VIDEO_ID_1"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights</h3></article>
+            <article class="video" data-youtube="YOUR_VIDEO_ID_2"><div class="thumb"><span class="play">▶</span></div><h3>Annual Sports Day</h3></article>
+            <article class="video" data-file="videos/video1.mp4"><div class="thumb"><span class="play">▶</span></div><h3>Cultural Evening (uploaded file)</h3></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-nav lb-next" aria-label="Next">›</button>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><p>© <span id="year"></span> Thuba Station Para Samity. All rights reserved.</p></div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

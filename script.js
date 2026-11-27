@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
   const form = document.getElementById("contact-form");
+  if (!form) return; // other pages have no form
   const status = document.getElementById("form-status");
   const btn = form.querySelector("button[type=submit]");
   const rules = {

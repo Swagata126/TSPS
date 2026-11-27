@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join Our Club — Thuba Station Para Samity</title>
+  <meta name="description" content="Become a member of Thuba Station Para Samity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="google-adsense-account" content="ca-pub-9088344514811572">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9088344514811572"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">
+        <img class="logo" src="logo.png" alt="Thuba Station Para Samity logo">
+        <strong>Thuba Station Para Samity</strong>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About Club</a></li>
+        <li><a href="index.html#activities">Activities</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Photos &amp; Videos</a></li>
+        <li><a href="join.html" class="current">Join Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Join Our Club</h1>
+        <p>Everyone in our neighbourhood is welcome. Fill in the form and we will contact you.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container narrow">
+        <form id="join-form" novalidate>
+          <div class="field"><label for="jname">Name</label><input id="jname" name="name" type="text" autocomplete="name" required><small class="error"></small></div>
+          <div class="field"><label for="jphone">Phone number</label><input id="jphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><small class="error"></small></div>
+          <div class="field"><label for="jaddress">Address</label><textarea id="jaddress" name="address" rows="3" required></textarea><small class="error"></small></div>
+          <div class="field"><label for="jwhatsapp">WhatsApp number</label><input id="jwhatsapp" name="whatsapp" type="tel" inputmode="tel" required><small class="error"></small></div>
+          <div class="field"><label for="jgender">Gender</label>
+            <select id="jgender" name="gender" required>
+              <option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option>
+            </select><small class="error"></small></div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button type="submit" class="btn">Submit</button>
+          <p id="join-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>© <span id="year"></span> Thuba Station Para Samity. All rights reserved.</p></div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="join.js"></script>
+</body>
+</html>
