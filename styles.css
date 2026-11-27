@@ -140,3 +140,25 @@ select{width:100%;padding:.75rem .9rem;border:1.5px solid var(--border);backgrou
 select:focus{outline:none;border-color:var(--teal)}
 .field.invalid select{border-color:#d33}
 @media(max-width:960px){.nav-links.open{max-height:440px}.brand strong{font-size:1rem;max-width:180px}}
+
+
+/* ===== Smaller hero space ===== */
+.hero{min-height:auto;padding:120px 0 120px}
+.cards{margin-top:-70px}
+@media(max-width:700px){
+  .hero{padding:100px 0 100px}
+  .cards{margin-top:-60px}
+}
+
+
+/* ===== Hero photo with 50% blur ===== */
+.hero{position:relative;overflow:hidden;background:none;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:-30px;z-index:-2;
+  background:url('hero.jpg') center/cover no-repeat;
+  filter:blur(8px);           /* change 8px to make the blur more or less */
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(20,45,50,.65),rgba(20,45,50,.35));
+}

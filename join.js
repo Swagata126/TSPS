@@ -9,7 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
     phone: phoneOk,
     address: v => v.trim().length >= 5 || "Please enter your address.",
     whatsapp: phoneOk,
-    gender: v => v !== "" || "Please select one."
+    gender: v => v !== "" || "Please select one.",
+    date_of_birth: v => (v !== "" && new Date(v) < new Date() && new Date(v).getFullYear() > 1900) || "Please enter a valid date of birth.",
+    pincode: v => /^[0-9]{6}$/.test(v.trim()) || "PIN code must be 6 numbers.",
+    blood_group: v => v !== "" || "Please select one."
   };
   const fields = [...form.querySelectorAll("input[name],textarea,select")].filter(el => rules[el.name]);
   const check = el => {
@@ -28,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (d._gotcha) return;
 
     if (!FORM_ENDPOINT) {
-      const body = `New membership request\n\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.address}\nWhatsApp: ${d.whatsapp}\nGender: ${d.gender}`;
+      const body = `New membership request\n\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.address}\nWhatsApp: ${d.whatsapp}\nGender: ${d.gender}\nDate of birth: ${d.date_of_birth}\nPIN code: ${d.pincode}\nBlood group: ${d.blood_group}`;
       location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Membership request: " + d.name)}&body=${encodeURIComponent(body)}`;
       status.textContent = "Opening your email app…"; status.className = "ok";
       return;
