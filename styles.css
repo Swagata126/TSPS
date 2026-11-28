@@ -162,3 +162,16 @@ select:focus{outline:none;border-color:var(--teal)}
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,rgba(20,45,50,.65),rgba(20,45,50,.35));
 }
+
+
+/* ===== 3-second loading screen ===== */
+#splash{position:fixed;inset:0;z-index:999;background:var(--teal-d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;
+  animation:splashOut .5s ease 3s forwards}
+#splash img{width:min(220px,50vw);height:auto;animation:splashPulse 1.8s ease-in-out infinite}
+#splash p{color:var(--gold);font:600 1.3rem 'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 1rem}
+#splash .bar{width:min(220px,55vw);height:3px;background:rgba(255,255,255,.18);overflow:hidden;border-radius:3px}
+#splash .bar span{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;animation:splashBar 3s linear forwards}
+.no-splash #splash{display:none}
+@keyframes splashPulse{50%{transform:scale(1.06);opacity:.85}}
+@keyframes splashBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}

@@ -5,6 +5,13 @@ const FORM_ENDPOINT = "";
 const CONTACT_EMAIL = "you@example.com";
 
 document.addEventListener("DOMContentLoaded", () => {
+  /* Loading screen: show once per visit (3 seconds), then remember */
+  const splash = document.getElementById("splash");
+  if (splash) {
+    setTimeout(() => splash.remove(), 3600);
+    try { sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
   const toggle = document.querySelector(".nav-toggle");
