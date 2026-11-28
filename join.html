@@ -26,7 +26,7 @@
         <li><a href="index.html#about">About Club</a></li>
         <li><a href="index.html#activities">Activities</a></li>
         <li><a href="events.html">Events</a></li>
-        <li><a href="gallery.html">Photos &amp; Videos</a></li>
+        <li><a href="gallery.html">Media</a></li>
         <li><a href="join.html" class="current">Join Us</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
@@ -53,6 +53,12 @@
           <div class="field"><label for="jgender">Gender</label>
             <select id="jgender" name="gender" required>
               <option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option>
+            </select><small class="error"></small></div>
+          <div class="field"><label for="jdob">Date of birth</label><input id="jdob" name="date_of_birth" type="date" autocomplete="bday" required><small class="error"></small></div>
+          <div class="field"><label for="jpin">PIN code</label><input id="jpin" name="pincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" required><small class="error"></small></div>
+          <div class="field"><label for="jblood">Blood group</label>
+            <select id="jblood" name="blood_group" required>
+              <option value="">Select…</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Don't know</option>
             </select><small class="error"></small></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button type="submit" class="btn">Submit</button>
