@@ -7,13 +7,11 @@
   <meta name="description" content="Events of Thuba Station Para Samity: festivals, sports and cultural programmes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <script>try{if(sessionStorage.getItem('splashSeen'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){}</script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <meta name="google-adsense-account" content="ca-pub-9088344514811572">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9088344514811572"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="splash" aria-hidden="true">
@@ -25,19 +23,24 @@
     <nav class="nav container">
       <a href="index.html" class="brand">
         <img class="logo" src="logo.png" alt="Thuba Station Para Samity logo">
-        <strong>Thuba Station Para Samity</strong>
+        <strong data-i18n="club.name">Thuba Station Para Samity</strong>
       </a>
+      <div class="tools">
+        <button id="lang-btn" class="tool" type="button" aria-label="Change language">বাংলা</button>
+        <button id="theme-btn" class="tool" type="button" aria-label="Dark mode">🌙</button>
+      </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="index.html#about">About Club</a></li>
-        <li><a href="index.html#activities">Activities</a></li>
-        <li><a href="events.html" class="current">Events</a></li>
-        <li><a href="gallery.html">Media</a></li>
-        <li><a href="join.html">Join Us</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About Club</a></li>
+        <li><a href="index.html#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="events.html" class="current" data-i18n="nav.events">Events</a></li>
+        <li><a href="gallery.html" data-i18n="nav.media">Media</a></li>
+        <li><a href="committee.html" data-i18n="nav.committee">Committee</a></li>
+        <li><a href="join.html" data-i18n="nav.join">Join Us</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="socials">
-        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">▶</a>
+        <a href="#" class="soc-fb" aria-label="Facebook">f</a><a href="#" class="soc-ig" aria-label="Instagram">in</a><a href="#" class="soc-yt" aria-label="YouTube">▶</a>
       </div>
     </nav>
   </header>
@@ -45,25 +48,27 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>Our Events</h1>
-        <p>Festivals, sports and cultural programmes of our para.</p>
+        <h1 data-i18n="ev.page">Our Events</h1>
+        <p data-i18n="ev.pagep">Festivals, sports and cultural programmes of our para.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
         <div class="events">
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Saraswati Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Durga Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Charak Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Kali Puja</h3><p>Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.0">Saraswati Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.1">Charak Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.2">Durga Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.3">Kali Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.4">Annual Picnic</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container"><p>© <span id="year"></span> Thuba Station Para Samity. All rights reserved.</p></div>
+    <div class="container"><p>© <span id="year"></span> <span data-i18n="club.name">Thuba Station Para Samity</span>. <span data-i18n="footer">All rights reserved.</span></p></div>
   </footer>
   <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

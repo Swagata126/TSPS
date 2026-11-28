@@ -40,8 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) });
       if (!res.ok) throw 0;
-      form.reset(); status.textContent = "Thank you! We will contact you soon."; status.className = "ok";
+      location.href = "thanks.html";
     } catch { status.textContent = "Something went wrong. Please try again."; status.className = "fail"; }
-    finally { btn.disabled = false; btn.textContent = "Submit"; }
+    finally { btn.disabled = false; btn.textContent = document.documentElement.classList.contains("is-bn") ? "জমা দিন" : "Submit"; }
   });
 });

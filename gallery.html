@@ -7,13 +7,11 @@
   <meta name="description" content="Photos and videos from Thuba Station Para Samity events, festivals and activities.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <script>try{if(sessionStorage.getItem('splashSeen'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){}</script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <meta name="google-adsense-account" content="ca-pub-9088344514811572">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9088344514811572"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="splash" aria-hidden="true">
@@ -25,19 +23,24 @@
     <nav class="nav container">
       <a href="index.html" class="brand">
         <img class="logo" src="logo.png" alt="Thuba Station Para Samity logo">
-        <strong>Thuba Station Para Samity</strong>
+        <strong data-i18n="club.name">Thuba Station Para Samity</strong>
       </a>
+      <div class="tools">
+        <button id="lang-btn" class="tool" type="button" aria-label="Change language">বাংলা</button>
+        <button id="theme-btn" class="tool" type="button" aria-label="Dark mode">🌙</button>
+      </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="index.html#about">About Club</a></li>
-        <li><a href="index.html#activities">Activities</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="gallery.html" class="current">Media</a></li>
-        <li><a href="join.html">Join Us</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About Club</a></li>
+        <li><a href="index.html#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="events.html" data-i18n="nav.events">Events</a></li>
+        <li><a href="gallery.html" class="current" data-i18n="nav.media">Media</a></li>
+        <li><a href="committee.html" data-i18n="nav.committee">Committee</a></li>
+        <li><a href="join.html" data-i18n="nav.join">Join Us</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="socials">
-        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">▶</a>
+        <a href="#" class="soc-fb" aria-label="Facebook">f</a><a href="#" class="soc-ig" aria-label="Instagram">in</a><a href="#" class="soc-yt" aria-label="YouTube">▶</a>
       </div>
     </nav>
   </header>
@@ -45,16 +48,16 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>Media</h1>
-        <p>Photos and videos from our festivals, sports days and community life.</p>
+        <h1 data-i18n="media.h">Media</h1>
+        <p data-i18n="media.p">Photos and videos from our festivals, sports days and community life.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="tabs" role="tablist">
-          <button class="tab active" role="tab" data-tab="photos" aria-selected="true">📷 Photos</button>
-          <button class="tab" role="tab" data-tab="videos" aria-selected="false">🎬 Videos</button>
+          <button class="tab active" role="tab" data-tab="photos" aria-selected="true">📷 <span data-i18n="media.photos">Photos</span></button>
+          <button class="tab" role="tab" data-tab="videos" aria-selected="false">🎬 <span data-i18n="media.videos">Videos</span></button>
         </div>
 
         <!-- PHOTOS: put your images in the "photos" folder and edit the src/alt below -->
@@ -89,9 +92,10 @@
   </div>
 
   <footer class="footer">
-    <div class="container"><p>© <span id="year"></span> Thuba Station Para Samity. All rights reserved.</p></div>
+    <div class="container"><p>© <span id="year"></span> <span data-i18n="club.name">Thuba Station Para Samity</span>. <span data-i18n="footer">All rights reserved.</span></p></div>
   </footer>
   <script src="script.js"></script>
+  <script src="site.js"></script>
   <script src="gallery.js"></script>
 </body>
 </html>

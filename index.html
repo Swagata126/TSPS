@@ -7,13 +7,11 @@
   <meta name="description" content="Thuba Station Para Samity: a neighbourhood community club bringing people together through festivals, sports, culture and service.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <script>try{if(sessionStorage.getItem('splashSeen'))document.documentElement.classList.add('no-splash')}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){}</script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <meta name="google-adsense-account" content="ca-pub-9088344514811572">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9088344514811572"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="splash" aria-hidden="true">
@@ -25,19 +23,24 @@
     <nav class="nav container">
       <a href="index.html" class="brand">
         <img class="logo" src="logo.png" alt="Thuba Station Para Samity logo">
-        <strong>Thuba Station Para Samity</strong>
+        <strong data-i18n="club.name">Thuba Station Para Samity</strong>
       </a>
+      <div class="tools">
+        <button id="lang-btn" class="tool" type="button" aria-label="Change language">বাংলা</button>
+        <button id="theme-btn" class="tool" type="button" aria-label="Dark mode">🌙</button>
+      </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="index.html#about">About Club</a></li>
-        <li><a href="index.html#activities">Activities</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="gallery.html">Media</a></li>
-        <li><a href="join.html">Join Us</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About Club</a></li>
+        <li><a href="index.html#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="events.html" data-i18n="nav.events">Events</a></li>
+        <li><a href="gallery.html" data-i18n="nav.media">Media</a></li>
+        <li><a href="committee.html" data-i18n="nav.committee">Committee</a></li>
+        <li><a href="join.html" data-i18n="nav.join">Join Us</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="socials">
-        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">▶</a>
+        <a href="#" class="soc-fb" aria-label="Facebook">f</a><a href="#" class="soc-ig" aria-label="Instagram">in</a><a href="#" class="soc-yt" aria-label="YouTube">▶</a>
       </div>
     </nav>
   </header>
@@ -45,90 +48,118 @@
   <main>
     <section id="home" class="hero">
       <div class="container hero-text">
-        <h1>Thuba Station Para Samity</h1>
-        <p>A friendly neighbourhood club where we celebrate, play and grow together.</p>
+        <h1 data-i18n="club.name">Thuba Station Para Samity</h1>
+        <p data-i18n="hero.tag">A friendly neighbourhood club where we celebrate, play and grow together.</p>
       </div>
     </section>
 
     <div class="container cards">
-      <article class="card"><span class="icon">🏠</span><h3>Clubhouse</h3><p>A welcoming space for meetings, adda, indoor games and community gatherings.</p></article>
-      <article class="card"><span class="icon">🪔</span><h3>Festivals</h3><p>Durga Puja, Saraswati Puja and cultural programmes celebrated by the whole para.</p></article>
-      <article class="card"><span class="icon">⚽</span><h3>Sports</h3><p>Cricket, football and games for children, youth and elders throughout the year.</p></article>
-      <article class="card"><span class="icon">🤝</span><h3>Service</h3><p>Blood donation camps, health drives and support for neighbours in need.</p></article>
+      <article class="card"><span class="icon">🏠</span><h3 data-i18n="card.club">Clubhouse</h3><p data-i18n="card.clubp">A welcoming space for meetings, adda, indoor games and community gatherings.</p></article>
+      <article class="card"><span class="icon">🪔</span><h3 data-i18n="card.fest">Festivals</h3><p data-i18n="card.festp">Durga Puja, Saraswati Puja and cultural programmes celebrated by the whole para.</p></article>
+      <article class="card"><span class="icon">⚽</span><h3 data-i18n="card.sport">Sports</h3><p data-i18n="card.sportp">Cricket, football and games for children, youth and elders throughout the year.</p></article>
+      <article class="card"><span class="icon">🤝</span><h3 data-i18n="card.serv">Service</h3><p data-i18n="card.servp">Blood donation camps, health drives and support for neighbours in need.</p></article>
     </div>
+
+
+    <section id="countdown-section" class="section alt">
+      <div class="container">
+        <h2 class="center" data-i18n="cd.title">Days left for our next pujas</h2>
+        <div id="countdown" class="countdown"></div>
+      </div>
+    </section>
+
+    <section id="notices" class="section">
+      <div class="container narrow">
+        <p class="kicker center" data-i18n="notice.kick">Latest news</p>
+        <h2 class="center" data-i18n="notice.title">Notice Board</h2>
+        <ul id="notice-list" class="notice-list"></ul>
+      </div>
+    </section>
 
     <section id="about" class="section">
       <div class="container two-col">
         <div>
-          <h2>About Thuba Station Para Samity</h2>
-          <p>Thuba Station Para Samity is a community club run by and for the people of our neighbourhood. We bring families together, keep our traditions alive and work to make our para a better place for everyone.</p>
+          <h2 data-i18n="about.h">About Thuba Station Para Samity</h2>
+          <p data-i18n="about.p">Thuba Station Para Samity is a community club run by and for the people of our neighbourhood. We bring families together, keep our traditions alive and work to make our para a better place for everyone.</p>
         </div>
         <div class="stats">
-          <div><strong>30+</strong><span>Years together</span></div>
-          <div><strong>100+</strong><span>Member families</span></div>
-          <div><strong>30+</strong><span>Events a year</span></div>
+          <div><strong>30+</strong><span data-i18n="stat.years">Years together</span></div>
+          <div><strong>100+</strong><span data-i18n="stat.fam">Member families</span></div>
+          <div><strong>30+</strong><span data-i18n="stat.events">Events a year</span></div>
         </div>
       </div>
     </section>
 
     <section id="activities" class="section alt">
       <div class="container">
-        <p class="kicker">What we do</p>
-        <h2>Our Activities</h2>
+        <p class="kicker" data-i18n="act.kick">What we do</p>
+        <h2 data-i18n="act.h">Our Activities</h2>
         <ul class="list">
-          <li><h3>Cultural programmes</h3><p>Music, dance, drama and recitation by our young talents.</p></li>
-          <li><h3>Community health</h3><p>Blood donation, eye check-up and health awareness camps.</p></li>
-          <li><h3>Clean &amp; green drives</h3><p>Tree planting and neighbourhood cleaning with volunteers.</p></li>
+          <li><h3 data-i18n="act.1">Cultural programmes</h3><p data-i18n="act.1p">Music, dance, drama and recitation by our young talents.</p></li>
+          <li><h3 data-i18n="act.2">Community health</h3><p data-i18n="act.2p">Blood donation, eye check-up and health awareness camps.</p></li>
+          <li><h3 data-i18n="act.3">Clean &amp; green drives</h3><p data-i18n="act.3p">Tree planting and neighbourhood cleaning with volunteers.</p></li>
         </ul>
       </div>
     </section>
 
     <section id="events" class="section">
       <div class="container">
-        <p class="kicker">Mark your calendar</p>
-        <h2>Upcoming Events</h2>
+        <p class="kicker" data-i18n="ev.kick">Mark your calendar</p>
+        <h2 data-i18n="ev.h">Upcoming Events</h2>
         <div class="events">
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Saraswati Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Durga Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Charak Puja</h3><p>Date to be announced.</p></div></article>
-          <article class="event"><time>Date<br><b>TBA</b></time><div><h3>Kali Puja</h3><p>Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.0">Saraswati Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.1">Charak Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.2">Durga Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.3">Kali Puja</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
+          <article class="event"><time><span data-i18n="ev.date">Date</span><br><b data-i18n="ev.tba">TBA</b></time><div><h3 data-i18n="ev.4">Annual Picnic</h3><p data-i18n="ev.tbap">Date to be announced.</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="join" class="join">
       <div class="container">
-        <h2>Become a member</h2>
-        <p>Everyone in our neighbourhood is welcome. Send us a message and we will get in touch.</p>
-        <a href="join.html" class="btn">Join Our Club</a>
+        <h2 data-i18n="join.h">Become a member</h2>
+        <p data-i18n="join.p">Everyone in our neighbourhood is welcome. Send us a message and we will get in touch.</p>
+        <a href="join.html" class="btn" data-i18n="join.btn">Join Our Club</a>
       </div>
     </section>
 
     <section id="contact" class="section">
       <div class="container two-col">
         <div>
-          <p class="kicker">Get in touch</p>
-          <h2>Contact Us</h2>
-          <p>Questions, ideas or want to volunteer? Write to us.</p>
-          <p class="contact-line">📍 Thuba Station Para Samity, Taki Road, Kolkata – 743429<br>✉️ <a href="mailto:you@example.com">you@example.com</a><br>📞 Add phone number</p>
+          <p class="kicker" data-i18n="contact.kick">Get in touch</p>
+          <h2 data-i18n="contact.h">Contact Us</h2>
+          <p data-i18n="contact.p">Questions, ideas or want to volunteer? Write to us.</p>
+          <p class="contact-line">📍 <span data-i18n="contact.addr">Thuba Station Para Samity, Taki Road, Kolkata – 743429</span><br>✉️ <a href="mailto:you@example.com">you@example.com</a><br>📞 <span data-i18n="contact.phone">Add phone number</span></p>
         </div>
         <form id="contact-form" novalidate>
-          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><small class="error"></small></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error"></small></div>
-          <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea><small class="error"></small></div>
+          <div class="field"><label for="name" data-i18n="f.name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><small class="error"></small></div>
+          <div class="field"><label for="email" data-i18n="f.email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error"></small></div>
+          <div class="field"><label for="message" data-i18n="f.msg">Message</label><textarea id="message" name="message" rows="5" required></textarea><small class="error"></small></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <button type="submit" class="btn">Send message</button>
+          <button type="submit" class="btn" data-i18n="f.send">Send message</button>
           <p id="form-status" role="status" aria-live="polite"></p>
         </form>
+      </div>
+    </section>
+
+    <section id="map" class="section alt">
+      <div class="container">
+        <h2 class="center" data-i18n="map.h">Find us</h2>
+        <div class="map-wrap">
+          <iframe title="Map of Thuba Station Para Samity" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Thuba+Station+Taki+Road+Kolkata+743429&output=embed"></iframe>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="year"></span> Thuba Station Para Samity. All rights reserved.</p>
+      <p>© <span id="year"></span> <span data-i18n="club.name">Thuba Station Para Samity</span>. <span data-i18n="footer">All rights reserved.</span></p>
     </div>
   </footer>
   <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

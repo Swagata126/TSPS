@@ -175,3 +175,89 @@ select:focus{outline:none;border-color:var(--teal)}
 @keyframes splashPulse{50%{transform:scale(1.06);opacity:.85}}
 @keyframes splashBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+
+/* ==========================================================
+   DARK MODE  (variables change when <html data-theme="dark">)
+   ========================================================== */
+html[data-theme="dark"]{--bg:#0e1a1d;--alt:#142428;--ink:#e8f0f1;--muted:#9fb4b8;--border:#27393d;--teal:#5fb3c2;--teal-d:#0c2a31}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .list li,html[data-theme="dark"] .member,html[data-theme="dark"] .cd-item,html[data-theme="dark"] .notice-list li{background:#182b30}
+html[data-theme="dark"] form,html[data-theme="dark"] .stats div{background:#182b30}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#0e1a1d;color:var(--ink);border-color:var(--border)}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .list h3,html[data-theme="dark"] .event h3,html[data-theme="dark"] .stats strong{color:#7cc6d4}
+html[data-theme="dark"] .tab{color:#7cc6d4}
+html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab:hover{color:var(--teal-d)}
+html[data-theme="dark"] .contact-line a,html[data-theme="dark"] .more a{color:#7cc6d4}
+html[data-theme="dark"] .site-header{background:var(--teal-d)}
+html[data-theme="dark"] .nav-links{background:var(--teal-d)}
+html[data-theme="dark"] .footer{background:#081417}
+html[data-theme="dark"] .join{background:#0c2a31}
+html[data-theme="dark"] .page-hero{background:linear-gradient(135deg,#081417,#0c2a31)}
+
+/* ===== Language / theme buttons ===== */
+.tools{display:flex;gap:.4rem;margin-left:auto;align-items:center}
+.brand{margin-right:0}
+.tool{border:1.5px solid var(--gold);background:transparent;color:#fff;padding:.35rem .7rem;font:600 .8rem 'Open Sans','Noto Sans Bengali',sans-serif;cursor:pointer;border-radius:4px;transition:.2s}
+.tool:hover{background:var(--gold);color:var(--teal-d)}
+.nav{gap:1rem}
+
+/* ===== Bengali font ===== */
+html.is-bn body,html.is-bn h1,html.is-bn h2,html.is-bn h3,html.is-bn .brand strong,html.is-bn .kicker,html.is-bn #splash p,html.is-bn .stats strong{font-family:'Noto Sans Bengali','Open Sans',sans-serif;letter-spacing:0;text-transform:none}
+html.is-bn .hero h1{line-height:1.3}
+html.is-bn .nav-links{font-size:.82rem}
+
+/* ===== Countdown ===== */
+.center{text-align:center}
+.countdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1.6rem}
+.cd-item{background:#fff;border-top:3px solid var(--gold);padding:1.2rem;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.cd-item h3{font-size:1.4rem;color:var(--teal);margin-bottom:.7rem}
+.cd-time{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.cd-time b{display:block;font:700 1.7rem 'Cormorant Garamond',serif;color:var(--teal-d);background:var(--alt);padding:.3rem 0}
+.cd-time span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+html[data-theme="dark"] .cd-time b{color:var(--gold);background:#0e1a1d}
+
+/* ===== Notice board ===== */
+.notice-list{display:grid;gap:.7rem;margin-top:1.2rem}
+.notice-list li{background:var(--alt);border-left:4px solid var(--gold);padding:.9rem 1.2rem}
+
+/* ===== Map ===== */
+.map-wrap{margin-top:1.4rem;aspect-ratio:16/7;min-height:280px;border:4px solid var(--gold)}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+
+/* ===== Committee ===== */
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
+.member{background:var(--alt);text-align:center;padding:2rem 1.2rem;border-top:3px solid var(--gold)}
+.avatar{width:96px;height:96px;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--gold));display:grid;place-items:center;font-size:2.6rem}
+.member h3{font-size:1.4rem;color:var(--teal)}
+.member p{color:var(--muted);margin:.2rem 0 0}
+
+/* ===== Thank you ===== */
+.big-emoji{font-size:4rem;margin-bottom:.5rem}
+.thanks-text{font-size:1.15rem;margin-bottom:1.6rem}
+
+@media(max-width:960px){
+  .tools{margin-left:auto}
+  .nav-links.open{max-height:520px}
+}
+@media(max-width:480px){
+  .brand strong{font-size:.85rem;max-width:130px}
+  .tool{padding:.3rem .5rem}
+}
+
+/* ===== Event dates ===== */
+.event time{min-width:84px}
+.event .note{font-size:.82rem;margin-top:.4rem;color:var(--muted)}
+.cd-tba{color:var(--muted);padding:.8rem 0;font-weight:600}
+
+/* ===== Durga Puja drop-down ===== */
+.days{margin-top:.7rem}
+.days summary{display:inline-block;cursor:pointer;list-style:none;background:var(--gold);color:var(--teal-d);font-weight:600;font-size:.82rem;padding:.4rem .9rem;border-radius:3px;user-select:none}
+.days summary::-webkit-details-marker{display:none}
+.days summary::after{content:" ▾"}
+.days[open] summary::after{content:" ▴"}
+.days ul{margin-top:.6rem;border:1px solid var(--border);background:var(--bg)}
+.days li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .9rem;border-bottom:1px solid var(--border);font-size:.9rem}
+.days li:last-child{border-bottom:0}
+.days li span{color:var(--ink)}.days li b{color:var(--teal);white-space:nowrap}
+html[data-theme="dark"] .days li b{color:#7cc6d4}
