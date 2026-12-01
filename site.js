@@ -7,9 +7,15 @@
 /* ---------- SETTINGS (easy to edit) ---------- */
 const PUJAS = [
   // date = first day, end = last day (optional). Format: year-month-day.
-  // Leave date empty ("") when it is not decided yet.
-  { en: "Saraswati Puja", bn: "সরস্বতী পুজো", date: "2027-02-11" },
-  { en: "Charak Puja",    bn: "চড়ক পুজো",     date: "2027-04-14" },
+  // time = optional start time in 24-hour format, e.g. "11:00". Leave date empty ("") when not decided yet.
+  { en: "Saraswati Puja", bn: "সরস্বতী পুজো", date: "2027-02-11", time: "03:04" },
+  { en: "Charak Puja",    bn: "চড়ক পুজো",     date: "2027-04-12", time: "11:00", end: "2027-04-15",
+    days: [
+      { en: "Ghat",             bn: "ঘট",             date: "2027-04-12" },
+      { en: "Neel Shashthi",    bn: "নীল ষষ্ঠী",     date: "2027-04-13" },
+      { en: "Charak Puja",      bn: "চড়ক পুজো",     date: "2027-04-14" },
+      { en: "Pohela Boishakh",  bn: "পহেলা বৈশাখ",   date: "2027-04-15" }
+    ] },
   { en: "Durga Puja",     bn: "দুর্গা পুজো",    date: "2027-10-05", end: "2027-10-10",
     days: [
       { en: "Mahalaya",                 bn: "মহালয়া",         date: "2027-09-29" },
@@ -19,7 +25,8 @@ const PUJAS = [
       { en: "Maha Navami",              bn: "মহানবমী",         date: "2027-10-09" },
       { en: "Vijaya Dashami (Bijoya)",  bn: "বিজয়া দশমী",     date: "2027-10-10" }
     ] },
-  { en: "Kali Puja",      bn: "কালী পুজো",     date: "2027-10-28" },
+  { en: "Lakshmi Puja",    bn: "লক্ষ্মী পুজো",   date: "2027-10-14", time: "17:00" },
+  { en: "Kali Puja",      bn: "কালী পুজো",     date: "2027-10-28", time: "20:47" },
   { en: "Annual Picnic",  bn: "বার্ষিক চড়ুইভাতি", date: "" }
 ];
 const NOTICES = [
@@ -27,9 +34,7 @@ const NOTICES = [
   { en: "Puja meeting: date and time will be announced here.", bn: "পুজোর মিটিং: তারিখ ও সময় এখানে জানানো হবে।" }
 ];
 const SOCIAL = {
-  facebook: "#",   // paste your Facebook page link between the quotes
-  youtube: "#",    // paste your YouTube channel link
-  instagram: "#"   // paste your Instagram link
+  facebook: "https://www.facebook.com/share/1F2Px8tfW1/"   // paste your Facebook page link between the quotes
 };
 
 /* ---------- BENGALI TEXT ---------- */
@@ -52,7 +57,7 @@ const BN = {
   "act.1": "সাংস্কৃতিক অনুষ্ঠান", "act.1p": "আমাদের তরুণ প্রতিভাদের গান, নাচ, নাটক ও আবৃত্তি।",
   "act.2": "জনস্বাস্থ্য", "act.2p": "রক্তদান, চক্ষু পরীক্ষা ও স্বাস্থ্য সচেতনতা শিবির।",
   "act.3": "পরিচ্ছন্ন ও সবুজ অভিযান", "act.3p": "স্বেচ্ছাসেবকদের নিয়ে গাছ লাগানো ও পাড়া পরিষ্কার।",
-  "ev.kick": "ক্যালেন্ডারে দাগ দিন", "ev.h": "আসন্ন অনুষ্ঠান", "ev.0": "সরস্বতী পুজো", "ev.1": "চড়ক পুজো", "ev.2": "দুর্গা পুজো", "ev.3": "কালী পুজো", "ev.4": "বার্ষিক চড়ুইভাতি", "ev.date": "তারিখ", "ev.tba": "ঘোষণা হবে",
+  "ev.kick": "ক্যালেন্ডারে দাগ দিন", "ev.h": "আসন্ন অনুষ্ঠান", "ev.0": "সরস্বতী পুজো", "ev.1": "চড়ক পুজো", "ev.2": "দুর্গা পুজো", "ev.3": "লক্ষ্মী পুজো", "ev.4": "কালী পুজো", "ev.5": "বার্ষিক চড়ুইভাতি", "ev.date": "তারিখ", "ev.tba": "ঘোষণা হবে",
   "ev.tbap": "তারিখ পরে জানানো হবে।", "ev.page": "আমাদের অনুষ্ঠান", "ev.pagep": "আমাদের পাড়ার উৎসব, খেলা ও সাংস্কৃতিক অনুষ্ঠান।",
   "join.h": "সদস্য হোন", "join.p": "আমাদের পাড়ার সবাইকে স্বাগত। আমাদের একটি বার্তা পাঠান, আমরা যোগাযোগ করব।", "join.btn": "ক্লাবে যোগ দিন",
   "join.page": "ক্লাবে যোগ দিন", "join.pagep": "ফর্মটি পূরণ করুন, আমরা আপনার সাথে যোগাযোগ করব।",
@@ -65,6 +70,8 @@ const BN = {
   "map.h": "আমাদের খুঁজে নিন",
   "media.h": "মিডিয়া", "media.p": "আমাদের উৎসব, খেলাধুলা ও পাড়ার জীবনের ছবি ও ভিডিও।", "media.photos": "ছবি", "media.videos": "ভিডিও",
   "com.h": "আমাদের কমিটি", "com.p": "যাঁরা আমাদের ক্লাবকে এগিয়ে নিয়ে যান।",
+  "com.acash": "সহকারী কোষাধ্যক্ষ", "com.cult": "সাংস্কৃতিক সম্পাদক", "com.asec": "সহকারী সম্পাদক", "com.game": "ক্রীড়া সম্পাদক",
+  "com.exec": "কার্যনির্বাহী সদস্যবৃন্দ", "com.gwm": "সাধারণ কর্মী সদস্যবৃন্দ", "com.fexec": "মহিলা কার্যনির্বাহী সদস্যবৃন্দ", "com.adv": "উপদেষ্টা মণ্ডলী",
   "com.pres": "সভাপতি", "com.sec": "সম্পাদক", "com.tre": "কোষাধ্যক্ষ", "com.vp": "সহ-সভাপতি", "com.name": "নাম লিখুন",
   "thanks.h": "ধন্যবাদ!", "thanks.p": "আপনার আবেদন আমরা পেয়েছি। খুব শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।", "thanks.btn": "প্রথম পাতায় ফিরুন",
   "footer": "সর্বস্বত্ব সংরক্ষিত।"
@@ -109,50 +116,38 @@ function renderEvents(lang) {
     const name = lang === "bn" ? p.bn : p.en;
     if (!p.date) {
       return `<article class="event"><time><span>${lang === "bn" ? "তারিখ" : "Date"}</span><br><b>${lang === "bn" ? "ঘোষণা হবে" : "TBA"}</b></time>
-        <div><h3>${name}</h3><p>${lang === "bn" ? "তারিখ পরে জানানো হবে।" : "Date to be announced."}</p></div></article>`;
+        <div class="ev-body"><h3>${name}</h3><p>${lang === "bn" ? "তারিখ পরে জানানো হবে।" : "Date to be announced."}</p></div></article>`;
     }
     const month = fmtDate(p.date, lang, { month: "short" });
     const day = fmtDate(p.date, lang, { day: "numeric" }) + (p.end ? "–" + fmtDate(p.end, lang, { day: "numeric" }) : "");
     const full = p.end
       ? fmtDate(p.date, lang, { weekday: "long", day: "numeric", month: "long" }) + " – " + fmtDate(p.end, lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
       : fmtDate(p.date, lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const when = p.time ? " · " + new Date("2000-01-01T" + p.time + ":00").toLocaleTimeString(lang === "bn" ? "bn-IN" : "en-IN", { hour: "numeric", minute: "2-digit", hour12: true }) : "";
     const note = p.days ? `<details class="days"><summary>${lang === "bn" ? "সব তারিখ দেখুন" : "Show all dates"}</summary><ul>` +
       p.days.map(d => `<li><span>${lang === "bn" ? d.bn : d.en}</span><b>${fmtDate(d.date, lang, { weekday: "short", day: "numeric", month: "short" })}</b></li>`).join("") +
       `</ul></details>` : "";
-    return `<article class="event"><time><span>${month}</span><br><b>${day}</b></time><div><h3>${name}</h3><p>${full}</p>${note}</div></article>`;
+    const cd = `<div class="cd-time" data-target="${p.date}T${p.time || "00:00"}:00+05:30">
+        <div><b class="d">0</b><span>${lang === "bn" ? "দিন" : "days"}</span></div>
+        <div><b class="h">0</b><span>${lang === "bn" ? "ঘণ্টা" : "hours"}</span></div>
+        <div><b class="m">0</b><span>${lang === "bn" ? "মিনিট" : "min"}</span></div>
+        <div><b class="s">0</b><span>${lang === "bn" ? "সেকেন্ড" : "sec"}</span></div></div>`;
+    return `<article class="event"><time><span>${month}</span><br><b>${day}</b></time><div class="ev-body"><h3>${name}</h3><p>${full}${when}</p>${note}</div>${cd}</article>`;
   }).join("");
   document.querySelectorAll(".events").forEach(el => el.innerHTML = html);
 }
 
 /* ---------- COUNTDOWN ---------- */
-function renderCountdownNames(lang) {
-  document.querySelectorAll(".cd-item").forEach(el => {
-    const p = PUJAS[el.dataset.i]; if (p) el.querySelector(".cd-name").textContent = lang === "bn" ? p.bn : p.en;
-  });
-}
+function renderCountdownNames(lang) {}
 function buildCountdown() {
-  const wrap = document.getElementById("countdown");
-  if (!wrap) return;
-  wrap.innerHTML = PUJAS.map((p, i) => `
-    <div class="cd-item" data-i="${i}">
-      <h3 class="cd-name">${p.en}</h3>
-      ${p.date ? "" : `<p class="cd-tba" data-i18n="cd.tba">Date to be announced</p>`}
-      <div class="cd-time" ${p.date ? "" : 'hidden'}>
-        <div><b class="d">0</b><span data-i18n="cd.days">days</span></div>
-        <div><b class="h">0</b><span data-i18n="cd.hours">hours</span></div>
-        <div><b class="m">0</b><span data-i18n="cd.min">min</span></div>
-        <div><b class="s">0</b><span data-i18n="cd.sec">sec</span></div>
-      </div>
-    </div>`).join("");
   const tick = () => {
     const now = Date.now();
-    wrap.querySelectorAll(".cd-item").forEach(el => {
-      if (!PUJAS[el.dataset.i].date) return;
-      const target = new Date(PUJAS[el.dataset.i].date + "T00:00:00+05:30").getTime();
+    document.querySelectorAll(".cd-time[data-target]").forEach(el => {
+      const target = new Date(el.dataset.target).getTime();
       let diff = Math.max(0, target - now);
       const d = Math.floor(diff / 864e5); diff %= 864e5;
       const h = Math.floor(diff / 36e5); diff %= 36e5;
-      const m = Math.floor(diff / 6e4); const s = Math.floor((diff % 6e4) / 1e3);
+      const m = Math.floor(diff / 6e4), s = Math.floor((diff % 6e4) / 1e3);
       el.querySelector(".d").textContent = d; el.querySelector(".h").textContent = h;
       el.querySelector(".m").textContent = m; el.querySelector(".s").textContent = s;
     });
@@ -168,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("lang-btn")?.addEventListener("click", () => applyLang(getLang() === "bn" ? "en" : "bn"));
   document.getElementById("theme-btn")?.addEventListener("click", () =>
     applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-  const links = { facebook: ".soc-fb", youtube: ".soc-yt", instagram: ".soc-ig" };
+  const links = { facebook: ".soc-fb" };
   Object.entries(links).forEach(([k, sel]) => document.querySelectorAll(sel).forEach(a => {
     a.href = SOCIAL[k];
     if (SOCIAL[k] !== "#") { a.target = "_blank"; a.rel = "noopener"; }

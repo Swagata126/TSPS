@@ -156,7 +156,7 @@ select:focus{outline:none;border-color:var(--teal)}
 .hero::before{
   content:"";position:absolute;inset:-30px;z-index:-2;
   background:url('hero.jpg') center/cover no-repeat;
-  filter:blur(8px);           /* change 8px to make the blur more or less */
+  filter:blur(5.6px);         /* change 5.6px to make the blur more or less */
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;
@@ -261,3 +261,31 @@ html[data-theme="dark"] .cd-time b{color:var(--gold);background:#0e1a1d}
 .days li:last-child{border-bottom:0}
 .days li span{color:var(--ink)}.days li b{color:var(--teal);white-space:nowrap}
 html[data-theme="dark"] .days li b{color:#7cc6d4}
+
+/* ===== Countdown inside each event ===== */
+.event{align-items:flex-start}
+.ev-body{flex:1;min-width:0}
+.ev-body .cd-time{max-width:380px;margin-top:.8rem}
+@media(max-width:700px){.ev-body .cd-time{max-width:none;width:100%}}
+
+/* ===== Committee name lists ===== */
+.name-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem;margin-top:1.4rem;counter-reset:n}
+.name-list li{counter-increment:n;background:var(--bg);border-left:4px solid var(--gold);padding:.7rem 1rem;color:var(--ink)}
+.name-list li::before{content:counter(n) ". ";color:var(--teal);font-weight:600}
+.section:not(.alt) .name-list li{background:var(--alt)}
+html[data-theme="dark"] .name-list li{background:#182b30}
+html[data-theme="dark"] .name-list li::before{color:#7cc6d4}
+
+/* ===== Round member photos (top 8 boxes) ===== */
+.member .avatar{position:relative;overflow:hidden;width:120px;height:120px}
+.member .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1}
+.member .avatar span{font-size:3rem}
+
+/* ===== Countdown on the right side of each event row ===== */
+.event{align-items:center}
+.event > .cd-time{margin-left:auto;flex:0 0 auto;width:300px;margin-top:0}
+.event > .cd-time b{font-size:1.5rem}
+@media(max-width:900px){
+  .event{flex-wrap:wrap}
+  .event > .cd-time{margin-left:0;width:100%;flex-basis:100%;margin-top:.8rem}
+}
