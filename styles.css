@@ -289,3 +289,9 @@ html[data-theme="dark"] .name-list li::before{color:#7cc6d4}
   .event{flex-wrap:wrap}
   .event > .cd-time{margin-left:0;width:100%;flex-basis:100%;margin-top:.8rem}
 }
+
+/* ===== Notice with download button ===== */
+.notice-list li{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.notice-list .detail{color:var(--muted);font-size:.85rem;line-height:1.5}
+.notice-list .dl{display:inline-block;margin-top:.3rem;background:var(--gold);color:var(--teal-d);font-weight:600;font-size:.85rem;padding:.5rem 1rem;border-radius:3px;transition:.2s}
+.notice-list .dl:hover{background:var(--teal);color:#fff}

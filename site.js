@@ -30,6 +30,12 @@ const PUJAS = [
   { en: "Annual Picnic",  bn: "বার্ষিক চড়ুইভাতি", date: "" }
 ];
 const NOTICES = [
+  { en: "Annual accounts report 2025–26 is now available.",
+    bn: "বার্ষিক হিসাব ২০২৫–২৬ প্রকাশিত হয়েছে।",
+    detail: {
+      en: "Total funds ₹3,55,085 · Total expenditure ₹49,992 · Current balance ₹3,05,093 (A/C ₹2,33,877 + cash in hand ₹71,216)",
+      bn: "মোট তহবিল ₹৩,৫৫,০৮৫ · মোট খরচ ₹৪৯,৯৯২ · বর্তমান ব্যালেন্স ₹৩,০৫,০৯৩ (A/C ₹২,৩৩,৮৭৭ + হাতে নগদ ₹৭১,২১৬)" },
+    file: "documents/accounts-2025-26.pdf" },
   { en: "Welcome to our new website!", bn: "আমাদের নতুন ওয়েবসাইটে আপনাকে স্বাগত!" },
   { en: "Puja meeting: date and time will be announced here.", bn: "পুজোর মিটিং: তারিখ ও সময় এখানে জানানো হবে।" }
 ];
@@ -104,7 +110,12 @@ function applyTheme(t) {
 function renderNotices(lang) {
   const box = document.getElementById("notice-list");
   if (!box) return;
-  box.innerHTML = NOTICES.map(n => `<li>📌 ${lang === "bn" ? n.bn : n.en}</li>`).join("");
+  const bn = lang === "bn";
+  box.innerHTML = NOTICES.map(n => {
+    const detail = n.detail ? `<small class="detail">${bn ? n.detail.bn : n.detail.en}</small>` : "";
+    const dl = n.file ? `<a class="dl" href="${n.file}" download>⬇ ${bn ? "ডাউনলোড করুন (PDF)" : "Download PDF"}</a>` : "";
+    return `<li><span>📌 ${bn ? n.bn : n.en}</span>${detail}${dl}</li>`;
+  }).join("");
 }
 
 
