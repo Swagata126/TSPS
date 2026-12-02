@@ -32,11 +32,7 @@ const PUJAS = [
 const NOTICES = [
   { en: "Annual accounts report 2025–26 is now available.",
     bn: "বার্ষিক হিসাব ২০২৫–২৬ প্রকাশিত হয়েছে।",
-    detail: {
-      en: "Total funds ₹3,55,085 · Total expenditure ₹49,992 · Current balance ₹3,05,093 (A/C ₹2,33,877 + cash in hand ₹71,216)",
-      bn: "মোট তহবিল ₹৩,৫৫,০৮৫ · মোট খরচ ₹৪৯,৯৯২ · বর্তমান ব্যালেন্স ₹৩,০৫,০৯৩ (A/C ₹২,৩৩,৮৭৭ + হাতে নগদ ₹৭১,২১৬)" },
-    file: "documents/accounts-2025-26.pdf" },
-  { en: "Welcome to our new website!", bn: "আমাদের নতুন ওয়েবসাইটে আপনাকে স্বাগত!" },
+    file: "accounts-2025-26.pdf" },
   { en: "Puja meeting: date and time will be announced here.", bn: "পুজোর মিটিং: তারিখ ও সময় এখানে জানানো হবে।" }
 ];
 const SOCIAL = {
@@ -72,7 +68,7 @@ const BN = {
   "f.male": "পুরুষ", "f.female": "মহিলা", "f.other": "অন্যান্য", "f.dk": "জানি না", "f.submit": "জমা দিন",
   "f.email": "ইমেইল", "f.msg": "বার্তা", "f.send": "বার্তা পাঠান",
   "contact.kick": "যোগাযোগ করুন", "contact.h": "আমাদের সাথে যোগাযোগ", "contact.p": "প্রশ্ন, মতামত বা স্বেচ্ছাসেবক হতে চান? আমাদের লিখুন।",
-  "contact.addr": "থুবা স্টেশন পাড়া সমিতি, টাকি রোড, কলকাতা – ৭৪৩৪২৯", "contact.phone": "ফোন নম্বর পরে যোগ করা হবে",
+  "contact.addr": "থুবা স্টেশন পাড়া সমিতি, টাকি রোড, বসিরহাট, ৭৪৩৪২৯", "contact.phone": "ফোন নম্বর পরে যোগ করা হবে",
   "map.h": "আমাদের খুঁজে নিন",
   "media.h": "মিডিয়া", "media.p": "আমাদের উৎসব, খেলাধুলা ও পাড়ার জীবনের ছবি ও ভিডিও।", "media.photos": "ছবি", "media.videos": "ভিডিও",
   "com.h": "আমাদের কমিটি", "com.p": "যাঁরা আমাদের ক্লাবকে এগিয়ে নিয়ে যান।",
